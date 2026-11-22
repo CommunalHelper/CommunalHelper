@@ -111,6 +111,7 @@ public static class DreamTunnelDash
         On.Celeste.Player.OnBoundsH += Player_OnBoundsH;
         On.Celeste.Player.OnBoundsV += Player_OnBoundsV;
         On.Celeste.Player.Jump += Player_Jump;
+        On.Celeste.Player.SuperJump += Player_SuperJump;
 
         hook_Player_DashCoroutine = new ILHook(
             typeof(Player).GetMethod("DashCoroutine", BindingFlags.NonPublic | BindingFlags.Instance).GetStateMachineTarget(),
@@ -152,6 +153,7 @@ public static class DreamTunnelDash
         On.Celeste.Player.OnBoundsH -= Player_OnBoundsH;
         On.Celeste.Player.OnBoundsV -= Player_OnBoundsV;
         On.Celeste.Player.Jump -= Player_Jump;
+        On.Celeste.Player.SuperJump -= Player_SuperJump;
 
         hook_Player_DashCoroutine.Dispose();
         IL.Celeste.Player.IsRiding_Solid -= State_DreamDashEqual;
@@ -384,6 +386,13 @@ public static class DreamTunnelDash
         orig(self, particles, playSfx);
         
         DreamTunnelInteraction.OnDreamJump(self);
+    }
+    
+    private static void Player_SuperJump(On.Celeste.Player.orig_SuperJump orig, Player self)
+    {
+        orig(self);
+        
+        DreamTunnelInteraction.OnDreamTech(self);
     }
 
     private static void Player_IsRiding_JumpThru(ILContext il)

@@ -3,18 +3,18 @@
 [Tracked]
 public class DreamTunnelInteraction : Component
 {
-    public readonly Action<Player> OnPlayerEnter;
-    public readonly Action<Player> OnPlayerExit;
+    public readonly Action<Player> OnPlayerEnter, OnPlayerExit;
     
-    public readonly Action<Player> OnPlayerDreamJump;
+    public readonly Action<Player> OnPlayerDreamJump, OnPlayerDreamTech;
     private bool activateDreamJump;
 
-    public DreamTunnelInteraction(Action<Player> onPlayerEnter = null, Action<Player> onPlayerExit = null, Action<Player> onPlayerDreamJump = null)
+    public DreamTunnelInteraction(Action<Player> onPlayerEnter = null, Action<Player> onPlayerExit = null, Action<Player> onPlayerDreamJump = null, Action<Player> onPlayerDreamTech = null)
         : base(false, false)
     {
         OnPlayerEnter = onPlayerEnter;
         OnPlayerExit = onPlayerExit;
         OnPlayerDreamJump = onPlayerDreamJump;
+        OnPlayerDreamTech = onPlayerDreamTech;
         
         activateDreamJump = false;
     }
@@ -46,6 +46,14 @@ public class DreamTunnelInteraction : Component
         {
             if (interaction.activateDreamJump)
                 interaction.OnPlayerDreamJump?.Invoke(player);
+        }
+    }
+    public static void OnDreamTech(Player player)
+    {
+        foreach (DreamTunnelInteraction interaction in player.Scene.Tracker.GetComponents<DreamTunnelInteraction>())
+        {
+            if (interaction.activateDreamJump)
+                interaction.OnPlayerDreamTech?.Invoke(player);
         }
     }
 }

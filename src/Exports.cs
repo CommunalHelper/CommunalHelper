@@ -53,9 +53,9 @@ public static class ModExports
         {
             return new DreamTunnelInteraction(onPlayerEnter, onPlayerExit);
         }
-        public static Component DreamTunnelInteraction(Action<Player> onPlayerEnter, Action<Player> onPlayerExit, Action<Player> onPlayerDreamJump)
+        public static Component DreamTunnelInteraction(Action<Player> onPlayerEnter, Action<Player> onPlayerExit, Action<Player> onPlayerDreamJump, Action<Player> onPlayerDreamTech)
         {
-            return new DreamTunnelInteraction(onPlayerEnter, onPlayerExit, onPlayerDreamJump);
+            return new DreamTunnelInteraction(onPlayerEnter, onPlayerExit, onPlayerDreamJump, onPlayerDreamTech);
         }
 
         #endregion

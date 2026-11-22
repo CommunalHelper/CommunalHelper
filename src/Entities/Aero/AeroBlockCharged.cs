@@ -235,7 +235,7 @@ public class AeroBlockCharged : AeroBlockFlying
 
         this.dreamJumpActivated = dreamJumpActivated;
         if (dreamJumpActivated)
-            Add(new DreamTunnelInteraction(onPlayerDreamJump: Player_DreamJump));
+            Add(new DreamTunnelInteraction(onPlayerDreamJump: Player_DreamJump, onPlayerDreamTech: Player_DreamSuperJump));
     }
 
     private void SetButtonProperties(Button.PressState defaultPressState, Color unpressedColor, Color pressedColor)
@@ -596,6 +596,23 @@ public class AeroBlockCharged : AeroBlockFlying
         
         if (CheckAnyButton())
             Smash(self, new Vector2(MathF.Sign(self.Speed.X) * 300f, -300f));
+
+        if (SpirialisBug)
+            self.varJumpSpeed = self.Speed.Y;
+    }
+
+    private void Player_DreamSuperJump(Player self)
+    {
+        Vector2 normalizedToPlayer = ((self.Center - Center) / new Vector2(Width, Height)).FourWayNormal();
+        if (normalizedToPlayer == -Vector2.UnitY)
+            topButton?.UpdatePressState(-1f);
+        else if (normalizedToPlayer == -Vector2.UnitX)
+            leftButton?.UpdatePressState(-1f);
+        else if (normalizedToPlayer == Vector2.UnitX)
+            rightButton?.UpdatePressState(-1f);
+
+        if (CheckAnyButton())
+            Smash(self, new Vector2(self.Speed.X * 1.2f, -350f));
 
         if (SpirialisBug)
             self.varJumpSpeed = self.Speed.Y;
