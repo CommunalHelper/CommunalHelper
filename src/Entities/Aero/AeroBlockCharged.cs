@@ -545,7 +545,7 @@ public class AeroBlockCharged : AeroBlockFlying
 
     private static void Player_SuperJump(On.Celeste.Player.orig_SuperJump orig, Player self)
     {
-        if (self.Scene.Tracker.GetEntities<AeroBlockCharged>().FirstOrDefault(b => self.CollideCheck(b, self.Position + Vector2.UnitY)) is not AeroBlockCharged block)
+        if (self.dreamJump || self.Scene.Tracker.GetEntities<AeroBlockCharged>().FirstOrDefault(b => self.CollideCheck(b, self.Position + Vector2.UnitY)) is not AeroBlockCharged block)
         {
             orig(self);
             return;
@@ -586,6 +586,7 @@ public class AeroBlockCharged : AeroBlockFlying
 
     private void Player_DreamJump(Player self)
     {
+        // force buttons to be pressed
         Vector2 normalizedToPlayer = ((self.Center - Center) / new Vector2(Width, Height)).FourWayNormal();
         if (normalizedToPlayer == -Vector2.UnitY)
             topButton?.UpdatePressState(-1f);
@@ -594,8 +595,13 @@ public class AeroBlockCharged : AeroBlockFlying
         else if (normalizedToPlayer == Vector2.UnitX)
             rightButton?.UpdatePressState(-1f);
         
+        // dream jump
         if (CheckAnyButton())
-            Smash(self, new Vector2(MathF.Sign(self.Speed.X) * 300f, -300f));
+        {
+            int dir = Math.Sign(self.Speed.X);
+            float speed = dir == Math.Sign(Input.MoveX.Value) ? 300f : 200f;
+            Smash(self, new Vector2(dir * speed, -350f));
+        }
 
         if (SpirialisBug)
             self.varJumpSpeed = self.Speed.Y;
@@ -603,6 +609,7 @@ public class AeroBlockCharged : AeroBlockFlying
 
     private void Player_DreamSuperJump(Player self)
     {
+        // force buttons to be pressed
         Vector2 normalizedToPlayer = ((self.Center - Center) / new Vector2(Width, Height)).FourWayNormal();
         if (normalizedToPlayer == -Vector2.UnitY)
             topButton?.UpdatePressState(-1f);
@@ -611,6 +618,7 @@ public class AeroBlockCharged : AeroBlockFlying
         else if (normalizedToPlayer == Vector2.UnitX)
             rightButton?.UpdatePressState(-1f);
 
+        // dream super/hyper
         if (CheckAnyButton())
             Smash(self, new Vector2(self.Speed.X * 1.2f, -350f));
 
