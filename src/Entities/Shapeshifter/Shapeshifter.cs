@@ -155,8 +155,7 @@ public class Shapeshifter : Solid
         this.finishShake = finishShake;
         this.rainbowMix = rainbowMix;
 
-        Add(sfx = new(CustomSFX.game_shapeshifter_move));
-        sfx.Pause();
+        Add(sfx = new SoundSource());
 
         SurfaceSoundIndex = surfaceSoundIndex;
     }
@@ -249,7 +248,7 @@ public class Shapeshifter : Solid
             quakeSfx = Audio.Play(CustomSFX.game_shapeshifter_shake, Position);
             StartShaking(path.QuakeTime);
             yield return path.QuakeTime;
-            quakeSfx.stop(STOP_MODE.ALLOWFADEOUT);
+            Audio.Stop(quakeSfx, allowFadeOut: true);
             quakeSfx = null;
         }
 
@@ -330,7 +329,7 @@ public class Shapeshifter : Solid
                 }
             );
 
-        sfx.Resume();
+        sfx.Play(CustomSFX.game_shapeshifter_move);
         yield return Travel
         (
             path.Duration, path.Easer, path.Curve.Length,
@@ -379,7 +378,7 @@ public class Shapeshifter : Solid
     private void StopSfx()
     {
         sfx?.Stop();
-        quakeSfx?.stop(STOP_MODE.IMMEDIATE);
+        Audio.Stop(quakeSfx, allowFadeOut: false);
     }
 
     public override void Removed(Scene scene)
