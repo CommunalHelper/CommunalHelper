@@ -1263,4 +1263,29 @@ public static class Extensions
         bool NotIgnoredJumpThru(JumpThru jt)
             => !ignores.Contains(jt.GetType());
     }
+
+    public class ComponentListLock : IDisposable
+    {
+        private ComponentList list;
+        private ComponentList.LockModes prev;
+
+        public ComponentListLock(ComponentList list)
+        {
+            this.list = list;
+
+            prev = list.LockMode;
+            list.LockMode = ComponentList.LockModes.Locked;
+        }
+
+        public void Dispose()
+        {
+            list.LockMode = prev;
+            list = null;
+
+            GC.SuppressFinalize(this);
+        }
+    }
+
+    public static ComponentListLock Lock(this ComponentList list)
+        => new(list);
 }

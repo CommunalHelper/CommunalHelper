@@ -32,11 +32,13 @@ public class DreamTunnelInteraction : Component
 
     public static void OnEnter(Player player, Solid solid)
     {
+        using var _ = solid.Components.Lock();
         foreach (DreamTunnelInteraction interaction in solid.Components.GetAll<DreamTunnelInteraction>())
             interaction.OnPlayerEnter?.Invoke(player);
     }
     public static void OnExit(Player player, Solid solid)
     {
+        using var _ = solid.Components.Lock();
         foreach (DreamTunnelInteraction interaction in solid.Components.GetAll<DreamTunnelInteraction>())
             interaction.OnPlayerExit?.Invoke(player);
     }
